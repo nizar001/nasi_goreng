@@ -1,0 +1,12 @@
+/* receipt.css — Nota pembayaran (layar & cetak) */
+/* Nota pembayaran */
+.receipt{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:14px 16px 20px;box-shadow:0 12px 32px #00000012}
+.receipt-head{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;padding:18px;display:flex;align-items:center;gap:13px}
+.receipt-head img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #ffffffaa;background:#fff}
+.receipt-head h3{margin:0;font-size:18px;letter-spacing:.4px}.receipt-head small{opacity:.85}
+.receipt-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:14px;border-bottom:1px dashed var(--line);font-size:12px}
+.receipt-table{width:calc(100% - 24px);margin:12px;border-collapse:collapse;font-size:12px}
+.receipt-table th{background:var(--g);color:#fff;text-align:left;padding:9px 6px}.receipt-table td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.receipt-total{margin:0 12px 12px auto;width:min(240px,calc(100% - 24px));font-size:13px}.receipt-total div{display:flex;justify-content:space-between;padding:5px 0}.receipt-total .grand{font-weight:800;color:var(--g);border-top:2px solid var(--g);font-size:16px}
+.receipt-note{margin:12px;padding:11px;border:1px dashed var(--line);border-radius:9px;font-size:12px}.receipt-foot{padding:10px 14px;background:color-mix(in srgb,var(--g) 8%,var(--card));font-size:11px;text-align:center;color:var(--sub)}
+@media print{body *{visibility:hidden!important}.receipt,.receipt *{visibility:visible!important}.receipt{position:absolute;left:0;top:0;width:100%;margin:0;box-shadow:none;border:0}.receipt-head{print-color-adjust:exact;-webkit-print-color-adjust:exact}.receipt-table th{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

@@ -1,0 +1,4 @@
+/* core/data.js — Pasang foto default & data menu bawaan */
+$$('[data-img]').forEach(i=>i.src=IMG);
+const DEFAULT_M=[{id:1,n:'Nasgor Khas MJL',p:13000,f:'none',r:'4.9',d:'Si legendaris, ayam, jagung & sayur',img:IMG},{id:2,n:'Nasgor Ayam',p:15000,f:'none',r:'4.8',d:'Ayam suwir gurih berbumbu',img:IMG},{id:3,n:'Nasgor Seafood',p:18000,f:'none',r:'4.7',d:'Udang & cumi segar',img:IMG},{id:4,n:'Nasgor Mawut',p:16000,f:'none',r:'4.8',d:'Campur mie, juara!',img:IMG},{id:5,n:'Nasgor Kambing',p:20000,f:'none',r:'4.9',d:'Aroma khas, nendang',img:IMG},{id:6,n:'Nasgor Gila',p:17000,f:'none',r:'4.6',d:'Isian ugal-ugalan',img:IMG}];
+const DEFAULT_DR=[{id:1,n:'Es Teh Manies',p:3000,img:IMG},{id:2,n:'Alpucok',p:7000,img:IMG},{id:3,n:'Pop Ice',p:5000,img:IMG},{id:4,n:'Kopi Dalgona',p:8000,img:IMG},{id:5,n:'Kopi Hitam',p:4000,img:IMG},{id:6,n:'Susu Jahe',p:5000,img:IMG}];

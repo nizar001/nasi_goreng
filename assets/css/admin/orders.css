@@ -1,0 +1,16 @@
+/* admin/orders.css — Admin: tab Pesanan */
+/* pesanan */
+.srch{position:relative;margin-bottom:12px}.srch svg{position:absolute;left:14px;top:50%;margin-top:-9px;width:18px;height:18px;color:var(--a-sub);pointer-events:none}
+.srch input{border:1px solid var(--a-line);background:var(--a-s);color:var(--a-ink);border-radius:14px;padding:13px 14px 13px 42px;font-size:14px;box-shadow:var(--a-sh)}.srch input:focus{outline:none;border-color:var(--a-gold)}
+.chips-s{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:2px 16px}.chips-s::-webkit-scrollbar{display:none}
+.fch{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;background:var(--a-s);border:1px solid var(--a-line);font-size:12.5px;font-weight:600;color:var(--a-sub)}
+.fch i{font-style:normal;font-size:11px;background:var(--a-line);color:var(--a-ink);border-radius:99px;padding:1px 7px;min-width:20px;text-align:center}
+.fch.on{background:var(--a-em);border-color:var(--a-em);color:#fff}.fch.on i{background:#ffffff2e;color:#fff}
+.od-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.od-id{font-weight:700;font-size:13.5px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.od-meta{margin:6px 0 10px;font-size:12px;color:var(--a-sub)}
+.od-items{background:var(--a-s2);border:1px solid var(--a-line);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5}
+.od-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.od-note{display:flex;gap:8px;margin-top:10px;font-size:12px;color:var(--a-sub);line-height:1.5}.od-note svg{flex:0 0 15px;width:15px;height:15px;margin-top:2px}
+.od-tot{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0;padding-top:12px;border-top:1px dashed var(--a-line);font-size:13px;color:var(--a-sub)}.od-tot b{font-family:Georgia,'Times New Roman',serif;font-size:21px;color:var(--a-ink)}.od-tot small{color:var(--a-ok);font-weight:700;margin-left:4px}
+.od-act{display:flex;gap:8px;align-items:center}
+.od-act select{flex:1;min-width:0;height:40px;border:1px solid var(--a-line);background:var(--a-s2);color:var(--a-ink);border-radius:12px;padding:0 12px;font:inherit;font-size:13px;font-weight:600}

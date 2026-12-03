@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nasgor Pak Billy</title>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/topbar.css">
+<link rel="stylesheet" href="assets/css/menu.css">
+<link rel="stylesheet" href="assets/css/sheet.css">
+<link rel="stylesheet" href="assets/css/cart-checkout.css">
+<link rel="stylesheet" href="assets/css/overlay.css">
+<link rel="stylesheet" href="assets/css/auth.css">
+<link rel="stylesheet" href="assets/css/receipt.css">
+<link rel="stylesheet" href="assets/css/footer.css">
+<link rel="stylesheet" href="assets/css/admin/base.css">
+<link rel="stylesheet" href="assets/css/admin/login.css">
+<link rel="stylesheet" href="assets/css/admin/dashboard.css">
+<link rel="stylesheet" href="assets/css/admin/components.css">
+<link rel="stylesheet" href="assets/css/admin/orders.css">
+<link rel="stylesheet" href="assets/css/admin/menu.css">
+<link rel="stylesheet" href="assets/css/admin/promo.css">
+<link rel="stylesheet" href="assets/css/admin/members.css">
+<link rel="stylesheet" href="assets/css/admin/confirm.css">
+</head><body>
+<div id="app">
+<!-- ===== OVERLAY: toast, dim, loading, splash ===== -->
+<div id="toast"></div><div id="dim"></div><div id="load"><div class="sp"></div><b>Memproses pembayaran…</b></div>
+<div id="splash"><img data-img alt=""><h2 id="sh">SELAMAT DATANG DI WEBSITE</h2><h1 id="st">NASGOR PAK BILLY</h1></div>
+
+<!-- ===== BERANDA ===== -->
+<section class="scr on" id="home"><div id="homeIn">
+<div class="hero"><button class="chipl" data-who onclick="acct()">👤 Masuk</button><span class="tag">Kedai NAPOLI</span><h1>NASGOR<br>PAK BILLY</h1><div class="line"></div><img class="plate" data-img alt="Nasi goreng">
+<h2 class="nm">Nasi Goreng khas MJL</h2><button class="pill" id="price">Rp13.000</button><button class="cta" onclick="go('menu')">PESAN SEKARANG ▸</button></div>
+<div class="sec"><h2 id="rev">Bumbu rahasia, porsi nendang, harga bersahabat, bikin nagih tiap suapan</h2>
+<div class="feat"><span>🔥</span><div><b>Wangi wajan</b><p>Dimasak dadakan, api besar.</p></div></div>
+<div class="feat"><span>🎁</span><div><b>Diskon member <span data-pct>15</span>%</b><p>Masuk dulu, diskon otomatis <span data-pct>15</span>% saat checkout &amp; bayar.</p></div></div>
+<div class="feat"><span>🛵</span><div><b>Antar atau ambil</b><p>Pesan dari HP, tinggal santai.</p></div></div></div>
+<div class="foot"><b>Kedai NAPOLI</b><p style="margin:6px 0 16px;opacity:.85">Nasgor Pak Billy – selalu enak</p><button class="cta" onclick="go('menu')">LIHAT MENU ▸</button><div class="legal"><span>© 2026 Kedai NAPOLI</span><button class="stf" onclick="adminEntry()" aria-label="Portal admin">Admin</button></div></div>
+</div></section>
+
+<!-- ===== MENU ===== -->
+<section class="scr" id="menu"><div id="menuIn">
+<div class="mtop"><div class="r1"><button class="ib" onclick="go('home')" aria-label="Kembali">←</button><div class="gr"><small>Halo, <span id="hi">Kak</span> 👋</small><b>Mau nasgor apa hari ini?</b></div><button class="ib" onclick="go('orders')" aria-label="Pesanan">🧾</button><button class="ib" onclick="go('cart')" aria-label="Keranjang">🛒<span class="bdg" data-bdg>0</span></button><button class="ib" onclick="acct()" aria-label="Akun">👤</button></div>
+<div class="sr"><span>🔍</span><input id="q" placeholder="Cari nasgor atau minuman…" oninput="srch()"></div>
+<button class="promo" id="mpromo" onclick="if(!user)goLogin('menu')"></button></div>
+<div class="stk"><div class="seg" id="seg" data-i="0"><i class="ind"></i><button class="on" data-t="s1">🔥 Nasgor</button><button data-t="s2">🥤 Minuman</button></div></div>
+<div class="ms" id="s1"><h3 class="mt"><span>Nasgor Andalan</span><i id="c1"></i></h3><div class="cr" id="r1"></div><p class="hint">← geser untuk lihat nasgor lainnya →</p></div>
+<div class="ms" id="s2"><h3 class="mt"><span>Minuman Segar</span><i id="c2"></i></h3><div class="dl" id="r2"></div></div>
+</div></section>
+<button id="cbar" onclick="go('cart')"><span id="cbn"></span><span>Lihat keranjang · <span id="cbs"></span> ›</span></button>
+
+<!-- ===== KERANJANG ===== -->
+<section class="scr" id="cart"><div class="top"><button class="ib" onclick="go('menu')" aria-label="Kembali">←</button><h3>Keranjang</h3></div><div id="cartL"></div></section>
+<!-- ===== CHECKOUT ===== -->
+<section class="scr" id="co"><div class="top"><button class="ib" onclick="go(coBack)" aria-label="Kembali">←</button><h3>Checkout</h3></div><div class="steps"><span class="ok"><b>✓</b>Keranjang</span><hr><span class="on"><b>2</b>Checkout</span><hr><span><b>3</b>Bayar</span></div><div id="coL"></div></section>
+<!-- ===== PEMBAYARAN ===== -->
+<section class="scr" id="pay"><div class="top"><button class="ib" onclick="go('co')" aria-label="Kembali">←</button><h3>Pembayaran</h3></div><div class="steps"><span class="ok"><b>✓</b>Keranjang</span><hr><span class="ok"><b>✓</b>Checkout</span><hr><span class="on"><b>3</b>Bayar</span></div><div id="payL"></div></section>
+<!-- ===== PEMBAYARAN BERHASIL ===== -->
+<section class="scr" id="ok"><div class="ctr"><svg width="110" height="110" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="#fff" stroke-width="3"/><path id="ck" d="M14 27l8 8 16-17" fill="none" stroke="#b8f04a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"/></svg>
+<h2 style="font-size:28px;margin:18px 0 6px">Pembayaran Berhasil!</h2><div id="okI" style="opacity:.95;line-height:1.6"></div><p style="font-size:12px;opacity:.75">(simulasi, tidak ada uang yang dikirim)</p><p id="cd" style="margin:14px 0;opacity:.85"></p><button class="btn o" style="color:#fff;border-color:#fff;width:auto" onclick="backHome()">Kembali ke Beranda</button></div></section>
+<!-- ===== LOGIN MEMBER ===== -->
+<section class="scr" id="login"><div class="top"><button class="ib" onclick="go(loginNext==='co'?'co':'menu')" aria-label="Kembali">←</button><h3>Masuk Akun</h3></div><div class="pad" id="loginL"></div></section>
+<!-- ===== AKUN MEMBER ===== -->
+<section class="scr" id="acct"><div class="top"><button class="ib" onclick="go('menu')" aria-label="Kembali">←</button><h3>Akun Saya</h3></div><div class="pad" id="acctL"></div></section>
+<!-- ===== PESANAN SAYA ===== -->
+<section class="scr" id="orders"><div class="top"><button class="ib" onclick="go('menu')" aria-label="Kembali">←</button><h3>Pesanan Saya</h3></div><div id="ordL"></div></section>
+<!-- ===== LOGIN ADMIN ===== -->
+<section class="scr" id="alogin"><div class="al" id="aloginL"></div></section>
+<!-- ===== DASHBOARD ADMIN ===== -->
+<section class="scr" id="admin"><div class="ad" id="adminL"></div></section>
+<!-- ===== BOTTOM SHEET (pilihan produk & dialog konfirmasi) ===== -->
+<div id="sheet"></div>
+</div>
+<!-- Library animasi (CDN) — urutan jangan diubah -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<!-- Kode aplikasi — urutan jangan diubah (saling bergantung) -->
+<script src="assets/js/core/image.js"></script>
+<script src="assets/js/core/utils.js"></script>
+<script src="assets/js/core/data.js"></script>
+<script src="assets/js/core/state.js"></script>
+<script src="assets/js/core/ui.js"></script>
+<script src="assets/js/animations/splash.js"></script>
+<script src="assets/js/animations/home.js"></script>
+<script src="assets/js/pages/menu.js"></script>
+<script src="assets/js/pages/sheet.js"></script>
+<script src="assets/js/pages/cart.js"></script>
+<script src="assets/js/pages/checkout.js"></script>
+<script src="assets/js/pages/receipt.js"></script>
+<script src="assets/js/pages/payment.js"></script>
+<script src="assets/js/pages/orders.js"></script>
+<script src="assets/js/pages/auth.js"></script>
+<script src="assets/js/admin/icons.js"></script>
+<script src="assets/js/admin/state.js"></script>
+<script src="assets/js/admin/auth.js"></script>
+<script src="assets/js/admin/dashboard.js"></script>
+<script src="assets/js/admin/overview.js"></script>
+<script src="assets/js/admin/orders.js"></script>
+<script src="assets/js/admin/menu.js"></script>
+<script src="assets/js/admin/promo.js"></script>
+<script src="assets/js/admin/members.js"></script>
+<script src="assets/js/main.js"></script>
+</body></html>

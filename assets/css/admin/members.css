@@ -1,0 +1,6 @@
+/* admin/members.css — Admin: tab Member */
+/* member */
+.mb{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--a-line)}.mb:first-of-type{border-top:0;padding-top:2px}
+.mb-r{text-align:right}.mb-r b{display:block;font-family:Georgia,'Times New Roman',serif;font-size:14px}.mb-r small{font-size:11px;color:var(--a-sub)}
+.tl{position:relative;padding-left:18px}.tl::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:var(--a-line)}
+.tl-i{position:relative;padding:0 0 14px}.tl-i:last-child{padding-bottom:0}.tl-i i{position:absolute;left:-18px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--a-gold);border:2px solid var(--a-s)}.tl-i b{display:block;font-size:13.5px}.tl-i small{color:var(--a-sub);font-size:11.5px}

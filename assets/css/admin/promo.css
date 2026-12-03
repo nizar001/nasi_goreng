@@ -1,0 +1,10 @@
+/* admin/promo.css — Admin: tab Diskon */
+/* diskon */
+.swr{display:flex;align-items:center;gap:14px}.swr>div{flex:1}.swr b{font-size:15px}.swr small{display:block;margin-top:3px;color:var(--a-sub);font-size:12px;line-height:1.5}
+.sw{position:relative;flex:0 0 52px;width:52px;height:30px}.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;z-index:2}
+.sw i{position:absolute;inset:0;border-radius:99px;background:var(--a-line);transition:background .25s}.sw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0003;transition:transform .25s cubic-bezier(.3,1.3,.5,1)}
+.sw input:checked+i{background:var(--a-ok)}.sw input:checked+i::after{transform:translateX(22px)}
+.pbig{display:flex;align-items:baseline;justify-content:center;gap:2px;margin:4px 0 8px;font-family:Georgia,'Times New Roman',serif}.pbig b{font-size:64px;line-height:1;font-variant-numeric:tabular-nums}.pbig span{font-size:26px;color:var(--a-acc);font-weight:700}
+.rng{padding:0;border:0;background:none;height:30px;accent-color:#c6a35c}.rng-l{display:flex;justify-content:space-between;font-size:11px;color:var(--a-sub);margin-top:2px}
+.sim{margin-top:16px;padding:14px;border-radius:14px;background:var(--a-s2);border:1px dashed var(--a-line)}.sim>small{display:block;margin-bottom:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--a-sub);font-weight:700}
+.sim div{display:flex;justify-content:space-between;padding:4px 0;font-size:13.5px}.sim .t{margin-top:6px;padding-top:10px;border-top:1px solid var(--a-line);font-weight:800;font-size:15px}.sim .d{color:var(--a-ok);font-weight:700}

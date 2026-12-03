@@ -1,0 +1,10 @@
+/* sheet.css — Bottom sheet pilihan produk, form, tombol, stepper jumlah */
+/* sheet */
+#sheet{position:absolute;left:0;right:0;bottom:0;max-height:90%;overflow-y:auto;background:var(--paper);border-radius:28px 28px 0 0;padding:20px 20px 28px;z-index:30;transform:translateY(105%);visibility:hidden;box-shadow:0 -10px 40px #0007}
+#dim{position:absolute;inset:0;background:#0008;z-index:29;display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.drink-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:9px 0 15px}.drink-pick{display:flex;align-items:center;gap:8px;padding:7px;border:2px solid var(--line);border-radius:15px;background:var(--card);text-align:left;min-width:0}.drink-pick.on{border-color:var(--g);background:color-mix(in srgb,var(--lime) 18%,var(--card))}.drink-pick img{width:48px;height:48px;object-fit:cover;border-radius:11px;flex:0 0 48px}.drink-pick span{font-size:12px;font-weight:700;line-height:1.25}.drink-pick small{display:block;color:var(--gl);margin-top:3px}.chip{padding:9px 14px;border-radius:99px;background:var(--card);border:2px solid var(--line);color:var(--ink);font-size:14px}.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.lb{font-weight:700;font-size:14px;margin-top:6px}
+input,textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;font:inherit;background:var(--card);color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.btn{background:linear-gradient(90deg,var(--g),#1f9a4d);color:#fff;padding:14px 20px;border-radius:99px;font-weight:700;width:100%}.btn.o{background:transparent;color:var(--gl);border:2px solid var(--gl)}
+.qty{display:flex;align-items:center;gap:12px;justify-content:center}.qty button{width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;font-size:19px;line-height:1}

@@ -1,0 +1,6 @@
+/* pages/cart.js — Halaman keranjang */
+/* cart */
+function rCart(){const L=$('#cartL');
+ if(!cart.length){L.innerHTML='<div style="text-align:center;padding:60px 20px;color:var(--sub)"><div style="font-size:60px">🛒</div>Keranjang masih kosong<br><br><button class="btn" style="width:auto" onclick="go(\'menu\')">Cari nasgor</button></div>';return}
+ L.innerHTML=cart.map((c,k)=>`<div class="it">${th(c)}<div style="flex:1"><b>${c.n}</b><small>${desc(c)}</small><b style="color:var(--gl)">${fmt(unit(c))}</b></div><div class="qty"><button data-i="${k}" data-a="1" aria-label="Tambah">+</button><b>${c.q}</b><button data-i="${k}" data-a="-1" aria-label="Kurangi">−</button></div></div>`).join('')+`<div class="bar"><div class="tot"><span>Subtotal</span><span>${fmt(calc(cart).sub)}</span></div><p style="margin:-4px 0 10px;font-size:12px;color:var(--sub)">${user?`Diskon member ${promo.percent}% dihitung saat checkout.`:`Masuk untuk diskon ${promo.percent}% saat checkout.`}</p><button class="btn" onclick="buy=cart.slice();fromCart=true;coBack='cart';note='';go('co')">Checkout</button></div>`}
+$('#cartL').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=+b.dataset.i;cart[k].q+=+b.dataset.a;if(cart[k].q<1)cart.splice(k,1);store('nb_cart',cart);upd();rCart()}

@@ -1,0 +1,5 @@
+/* topbar.css — Bar atas halaman & tombol ikon */
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(120deg,var(--g2),var(--g));color:#fff;display:flex;align-items:center;gap:10px;padding:14px 16px}
+.top h3{flex:1;margin:0;font-size:18px}
+.ib{background:#ffffff2e;color:#fff;border-radius:50%;width:40px;height:40px;font-size:17px;position:relative;flex:0 0 40px}
+.bdg{position:absolute;top:-4px;right:-4px;background:var(--lime);color:#123;font-size:11px;font-weight:800;border-radius:99px;min-width:18px;height:18px;line-height:18px;padding:0 4px}

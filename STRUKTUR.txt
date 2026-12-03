@@ -1,0 +1,42 @@
+NASGOR PAK BILLY — STRUKTUR FILE
+================================
+
+Isi kode TIDAK diubah, hanya dipecah per bagian dari satu file besar
+(current.html) menjadi folder yang rapi. Cara pakai tetap sama:
+buka index.html di browser / upload seluruh folder ke hosting.
+
+nasgor-pak-billy/
+├── index.html            Kerangka halaman (semua layar/section)
+├── PETUNJUK.txt          Catatan versi sebelumnya
+├── STRUKTUR.txt          File ini
+└── assets/
+    ├── css/              TAMPILAN
+    │   ├── base.css            warna, reset, layout dasar
+    │   ├── home.css            beranda
+    │   ├── topbar.css          bar atas & tombol ikon
+    │   ├── menu.css            halaman menu
+    │   ├── sheet.css           pop-up pilihan produk, form, tombol
+    │   ├── cart-checkout.css   keranjang, checkout, pembayaran
+    │   ├── overlay.css         toast, splash, loading
+    │   ├── auth.css            login/daftar member
+    │   ├── receipt.css         nota
+    │   ├── footer.css          footer + tautan ADMIN
+    │   └── admin/              base, login, dashboard, components,
+    │                           orders, menu, promo, members, confirm
+    └── js/               LOGIKA
+        ├── core/               image, utils, data, state, ui (go/toast)
+        ├── animations/         splash, home (GSAP/Lenis/Motion)
+        ├── pages/              menu, sheet, cart, checkout, receipt,
+        │                       payment, orders, auth
+        ├── admin/              icons, state, auth, dashboard, overview,
+        │                       orders, menu, promo, members
+        └── main.js             render pertama (dijalankan paling akhir)
+
+CATATAN PENTING
+- Urutan <link> dan <script> di index.html JANGAN diubah. File JS saling
+  memakai variabel/fungsi yang sama, jadi harus dimuat berurutan.
+- Mengganti foto default: edit assets/js/core/image.js (isinya data URI).
+- Mengubah warna tema: assets/css/base.css (variabel :root).
+- Mengubah diskon/menu bawaan: assets/js/core/data.js dan core/state.js.
+- Mencari fitur admin: assets/js/admin/<nama tab>.js dan css/admin/<nama tab>.css.
+- Data tetap di localStorage browser (sama seperti sebelumnya).

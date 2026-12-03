@@ -1,0 +1,12 @@
+/* pages/auth.js — Login, daftar, akun member */
+/* login */
+function goLogin(next){loginNext=next==='co'||next==='pay'?'co':'menu';go('login')}
+function acct(){user?go('acct'):goLogin('menu')}
+function rLogin(){$('#loginL').innerHTML=`<div class="promo" style="text-align:center;margin-bottom:16px">🎁 Masuk &amp; dapat diskon ${promo.percent}% saat checkout dan pembayaran</div><div class="tabs"><button class="${lmode==='in'?'on':''}" onclick="lmode='in';rLogin()">Masuk</button><button class="${lmode==='up'?'on':''}" onclick="lmode='up';rLogin()">Daftar</button></div>
+${lmode==='up'?'<label>Nama</label><input id="lnm" placeholder="Nama kamu" autocomplete="name"><br><br>':''}<label>No. HP / Email</label><input id="lid" placeholder="08xx atau email" autocomplete="username"><br><br><label>Kata sandi</label><input id="lpw" type="password" placeholder="Minimal 4 karakter" autocomplete="current-password"><br><br><button class="btn" onclick="doLogin()">${lmode==='in'?'Masuk':'Daftar & Masuk'}</button><p style="text-align:center;font-size:12px;color:var(--sub)">Akun hanya tersimpan di perangkat ini (simulasi).</p><button class="btn o" onclick="go(loginNext==='co'?'co':'menu')">Lanjut tanpa login</button>`}
+function doLogin(){const id=$('#lid').value.trim().toLowerCase(),pw=$('#lpw').value;if(!id||pw.length<4){toast('Isi No. HP/Email & sandi (min. 4 karakter)');return}
+ if(lmode==='up'){const nm=$('#lnm').value.trim();if(!nm){toast('Isi namamu dulu ya');return}if(users[id]){toast('Akun sudah ada, silakan Masuk');return}users[id]={name:nm,h:H(pw)};store('nb_users',users);user={id,name:nm}}
+ else{const u=users[id];if(!u||u.h!==H(pw)){toast('❌ No. HP/Email atau sandi salah');return}user={id,name:u.name}}
+ store('nb_sess',user);loginLogs.unshift({id,user:user.name,t:Date.now()});loginLogs=loginLogs.slice(0,500);store('nb_login_logs',loginLogs);toast('🎉 Berhasil masuk! Diskon '+promo.percent+'% aktif');go(loginNext==='co'?'co':'menu')}
+function rAcct(){$('#acctL').innerHTML=`<div class="tk"><small>Halo,</small><h2>${esc(user.name)}</h2><small>${esc(user.id)}</small></div><div class="promo" style="text-align:center;margin-bottom:16px">✅ Member aktif · diskon ${promo.percent}% saat checkout &amp; pembayaran</div><button class="btn o" style="margin-bottom:12px" onclick="go('orders')">🧾 Pesanan saya</button><button class="btn" onclick="logout()">Keluar</button>`}
+function logout(){user=null;store('nb_sess',null);toast('Kamu sudah keluar');go('menu')}

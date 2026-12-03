@@ -1,0 +1,6 @@
+/* admin/base.css — Admin: variabel tema terang/gelap */
+/* ===== ADMIN PREMIUM ===== */
+#alogin,#admin,#sheet{--a-bg:#f5f3ec;--a-s:#fff;--a-s2:#faf8f2;--a-ink:#0e2417;--a-sub:#66736a;--a-line:#e7e3d6;--a-em:#0b4a27;--a-acc:#0b4a27;--a-gold:#c6a35c;--a-gold2:#ead9ad;--a-ok:#177a43;--a-warn:#a96a10;--a-info:#245fa6;--a-bad:#b0372b;--a-sh:0 1px 2px #0e24170d,0 10px 28px #0e241710}
+@media (prefers-color-scheme:dark){#alogin,#admin,#sheet{--a-bg:#0b120e;--a-s:#131d17;--a-s2:#0f1812;--a-ink:#eef4ef;--a-sub:#95a89b;--a-line:#233028;--a-em:#17663a;--a-acc:#d4b26a;--a-gold:#d4b26a;--a-gold2:#e9d6a4;--a-ok:#4cc27f;--a-warn:#e0a53f;--a-info:#6aa5ea;--a-bad:#ef7d70;--a-sh:0 1px 2px #0006,0 10px 28px #0005}}
+#alogin,#admin{background:var(--a-bg);color:var(--a-ink)}
+#alogin svg,#admin svg,#sheet .cf svg{display:block}

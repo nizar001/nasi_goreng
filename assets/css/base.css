@@ -1,0 +1,8 @@
+/* base.css — Variabel warna, reset, layout dasar aplikasi & layar */
+:root{--g:#0f6a33;--g2:#094d23;--lime:#b8f04a;--paper:#f2f6ee;--ink:#12301c;--card:#fff;--sub:#5b6b60;--line:#dfe7dc;--gl:#0f6a33;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--paper:#111813;--ink:#eaf3ec;--card:#1b251d;--sub:#9db3a3;--line:#2b392e;--gl:#7fe39e}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--g2);font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+#app{position:relative;max-width:430px;height:100%;margin:0 auto;overflow:hidden;background:var(--paper)}
+.scr{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;display:none}.scr.on{display:block}

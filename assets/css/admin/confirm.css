@@ -1,0 +1,4 @@
+/* admin/confirm.css — Admin: dialog konfirmasi hapus */
+/* konfirmasi (bottom sheet) */
+.cf{text-align:center;padding:6px 4px 2px}.cf-ic{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:18px;background:color-mix(in srgb,var(--a-bad) 14%,transparent);color:var(--a-bad)}.cf-ic svg{width:26px;height:26px}
+.cf h3{margin:14px 0 6px;font-size:18px}.cf p{margin:0 0 18px;color:var(--a-sub);font-size:13.5px;line-height:1.55}.cf .od-act .ab{flex:1}

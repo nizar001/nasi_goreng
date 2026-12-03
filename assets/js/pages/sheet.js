@@ -1,0 +1,16 @@
+/* pages/sheet.js — Bottom sheet pilihan produk & tambah ke keranjang */
+/* sheet */
+function sheet(){const m=sel.m,dp=sel.drink<0?0:DR[sel.drink].p;
+ $('#sheet').innerHTML=`<div class="row" style="margin-bottom:10px"><img src="${esc(m.img||IMG)}" style="width:70px;flex:0 0 70px;height:70px;border-radius:50%;object-fit:cover" alt=""><div><b style="font-size:19px">${m.n}</b><div style="color:var(--sub)">${fmt(m.p)}</div></div><button class="ib" style="flex:0 0 40px;background:var(--line);color:var(--ink)" onclick="closeS()" aria-label="Tutup">✕</button></div>
+<div class="lb">Level pedas</div><div class="chips">${[1,2,3].map(i=>`<button class="chip ${sel.spice===i&&!sel.rq?'on':''}" onclick="sel.spice=${i};sel.rq=0;sheet()">${'🌶'.repeat(i)} ${i}</button>`).join('')}<button class="chip ${sel.rq?'on':''}" onclick="sel.rq=1;sheet()">✍️ Request</button></div>
+${sel.rq?`<input id="rq" placeholder="Contoh: pedas banget, tanpa timun" value="${esc(sel.req)}" oninput="sel.req=this.value" style="margin-bottom:12px">`:''}
+<div class="lb">Pilih minuman</div><div class="drink-picks"><button class="drink-pick ${sel.drink<0?'on':''}" onclick="sel.drink=-1;sheet()"><span>🚫<br>Tanpa minuman</span></button>${DR.map((d,i)=>`<button class="drink-pick ${sel.drink===i?'on':''}" onclick="sel.drink=${i};sheet()"><img src="${esc(d.img||IMG)}" alt="${esc(d.n)}" onerror="this.src='${IMG}'"><span>${esc(d.n)}<small>+${fmt(d.p)}</small></span></button>`).join('')}</div>
+<div class="qty" style="margin-bottom:14px"><button onclick="sel.q=Math.max(1,sel.q-1);sheet()" aria-label="Kurangi">−</button><b style="font-size:18px">${sel.q}</b><button onclick="sel.q++;sheet()" aria-label="Tambah">+</button></div>
+<div class="tot"><span>Total</span><span>${fmt((m.p+dp)*sel.q)}</span></div>
+<div class="row"><button class="btn o" onclick="addC()">+ Keranjang</button><button class="btn" onclick="orderN()">Pesan Sekarang</button></div>`}
+function openS(id){sel={m:M.find(m=>m.id===id),spice:1,rq:0,req:'',drink:-1,q:1};sheet();const s=$('#sheet');s.style.visibility='visible';s.scrollTop=0;$('#dim').style.display='block';$('#dim').onclick=closeS;gsap.fromTo(s,{y:'105%'},{y:0,duration:.45,ease:'power3.out',overwrite:true})}
+function closeS(){gsap.to('#sheet',{y:'105%',duration:.3,overwrite:true,onComplete:()=>{$('#sheet').style.visibility='hidden';$('#dim').style.display='none'}})}
+function mk(){if(sel.rq&&!sel.req.trim()){toast('✍️ Isi dulu request-nya ya');return null}const m=sel.m;return{id:m.id,k:'n',n:m.n,p:m.p,img:m.img,f:m.f,spice:sel.rq?0:sel.spice,req:sel.rq?sel.req.trim():'',drink:sel.drink,dp:sel.drink<0?0:DR[sel.drink].p,q:sel.q}}
+function addC(){const i=mk();if(!i)return;const x=cart.find(c=>c.k==='n'&&c.id===i.id&&c.spice===i.spice&&c.req===i.req&&c.drink===i.drink);x?x.q+=i.q:cart.push(i);store('nb_cart',cart);closeS();upd();toast('🛒 '+i.n+' masuk keranjang!')}
+function orderN(){const i=mk();if(!i)return;buy=[i];fromCart=false;coBack='menu';note='';closeS();go('co')}
+function addD(i){const d=DR[i],x=cart.find(c=>c.id==='d'+d.id);x?x.q++:cart.push({id:'d'+d.id,k:'d',img:d.img,n:d.n,p:d.p,f:'',spice:0,req:'',drink:-1,dp:0,q:1});store('nb_cart',cart);upd();toast('🛒 '+d.n+' masuk keranjang!')}
